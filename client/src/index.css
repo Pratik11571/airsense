@@ -1,0 +1,130 @@
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+/* ── Tailwind layers ──────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  --color-bg:      #0a0f1e;
+  --color-surface: #111827;
+  --color-accent:  #00d4aa;
+  --color-warning: #f59e0b;
+  --color-danger:  #ef4444;
+  --color-text:    #f1f5f9;
+  --color-muted:   #94a3b8;
+  --color-border:  #1e293b;
+}
+
+/* ── Base reset ──────────────────────────────────────────────────────────── */
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Live-pulse indicator ────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.live-pulse {
+  position: relative;
+}
+
+.live-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: var(--color-accent);
+  opacity: 0;
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* ── Webkit scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ── Premium Aesthetic Classes ───────────────────────────────────────────── */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 2px var(--color-accent));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px var(--color-accent));
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3.5s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-normal-hover:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 214, 170, 0.15), 0 8px 10px -6px rgba(0, 214, 170, 0.1);
+  border-color: rgba(0, 214, 170, 0.4);
+}
+
+.glow-warning-hover:hover {
+  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.15), 0 8px 10px -6px rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.glow-danger-hover:hover {
+  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.15), 0 8px 10px -6px rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
